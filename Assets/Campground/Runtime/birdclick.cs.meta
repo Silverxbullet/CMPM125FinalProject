@@ -1,2 +1,13 @@
 fileFormatVersion: 2
 guid: d5d63c70320a92e4e8f003beeb182bbf
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - quest: {instanceID: 0}
+  - chirp: {fileID: 8300000, guid: a20108c255a68364e96ab676090787a5, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

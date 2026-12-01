@@ -5212,6 +5212,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::birdclick
   quest: {fileID: 943053252}
+  chirp: {fileID: 8300000, guid: a20108c255a68364e96ab676090787a5, type: 3}
+  minDistance: 2
+  maxDistance: 25
 --- !u!1 &860500942 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 100122, guid: f2f7b64dd5c50f8479d6d1610f8537c1, type: 3}
@@ -5256,6 +5259,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::birdclick
   quest: {fileID: 943053252}
+  chirp: {fileID: 8300000, guid: a20108c255a68364e96ab676090787a5, type: 3}
+  minDistance: 2
+  maxDistance: 25
 --- !u!1001 &863287833
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5865,6 +5871,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::birdclick
   quest: {fileID: 943053252}
+  chirp: {fileID: 0}
+  minDistance: 2
+  maxDistance: 25
 --- !u!114 &943053252
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8440,6 +8449,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::birdclick
   quest: {fileID: 943053252}
+  chirp: {fileID: 8300000, guid: a20108c255a68364e96ab676090787a5, type: 3}
+  minDistance: 2
+  maxDistance: 25
 --- !u!1 &1323050676
 GameObject:
   m_ObjectHideFlags: 0
@@ -9156,6 +9168,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::birdclick
   quest: {fileID: 943053252}
+  chirp: {fileID: 8300000, guid: a20108c255a68364e96ab676090787a5, type: 3}
+  minDistance: 2
+  maxDistance: 25
 --- !u!1001 &1409582171
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13250,6 +13265,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::birdclick
   quest: {fileID: 943053252}
+  chirp: {fileID: 8300000, guid: a20108c255a68364e96ab676090787a5, type: 3}
+  minDistance: 2
+  maxDistance: 25
 --- !u!1001 &2020777339
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -96440,6 +96458,8 @@ MonoBehaviour:
   - title: Overview
     position: {x: 75, y: 84.8, z: -112.9}
     eulerAngles: {x: 31.6, y: -37.9, z: 0}
+  grassFootstep: {fileID: 8300000, guid: 4cd8dcd9737b16d4c829c3b60e969efa, type: 3}
+  footstepInterval: 0.45
 --- !u!1 &12000000001
 GameObject:
   m_ObjectHideFlags: 0

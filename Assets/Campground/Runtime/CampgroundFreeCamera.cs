@@ -35,10 +35,21 @@ namespace Campground
         private GUIStyle labelStyle;
         private string currentView = "Entrance";
 
+        [SerializeField] private AudioClip grassFootstep;
+        [SerializeField, Min(0.1f)] private float footstepInterval = 0.45f;
+
+        private AudioSource footstepSource;
+        private float footstepTimer;
+
         private void Awake()
         {
             initialPosition = transform.position;
             initialRotation = transform.rotation;
+
+            footstepSource = gameObject.AddComponent<AudioSource>();
+            footstepSource.playOnAwake = false;
+            footstepSource.loop = false;
+            footstepSource.spatialBlend = 0f;
         }
 
         private void OnEnable()
@@ -120,6 +131,24 @@ namespace Campground
             Vector3 direction = transform.right * input.x + transform.forward * input.z + Vector3.up * input.y;
             if (direction.sqrMagnitude > 1f) direction.Normalize();
             Move(direction * (moveSpeed * multiplier * Time.unscaledDeltaTime));
+
+            Move(direction * (moveSpeed * multiplier * Time.unscaledDeltaTime));
+
+            bool walking = input.x != 0f || input.z != 0f;
+            
+            if (walking && grassFootstep != null)
+            {
+                footstepTimer -= Time.unscaledDeltaTime;
+                if (footstepTimer >= footstepInterval)
+                {
+                    footstepSource.PlayOneShot(grassFootstep);
+                    footstepTimer = 0f;
+                }
+            }
+            else
+            {
+                footstepTimer = 0f;
+            }
         }
 
         private void Move(Vector3 displacement)
