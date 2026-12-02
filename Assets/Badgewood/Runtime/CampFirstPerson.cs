@@ -14,6 +14,12 @@ namespace Badgewood
         public float runSpeed = 6.5f;
         public float jumpHeight = 1.15f;
         public float gravity = 20f;
+
+        public AudioSource footstepAudio;
+        public AudioClip grassFootstep;
+        public float walkFootstepInterval = 0.55f;
+        public float runFootstepInterval = 0.32f;
+        private float footstepTimer;
         private CharacterController controller;
         private float verticalSpeed;
         private float pitch;
@@ -103,6 +109,7 @@ namespace Badgewood
                     game.Notify("Back at camp. Follow the marked trails to the activities.");
                 }
             }
+            UpdateFootstepAudio();
             if (inputAllowed && !diving.IsDiving && mouse != null && mouse.leftButton.wasPressedThisFrame)
             {
                 if (Physics.Raycast(view.transform.position, view.transform.forward, out RaycastHit hit, 12f, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Collide))
@@ -115,6 +122,36 @@ namespace Badgewood
                         if (livingBird != null) game.ObserveBird(livingBird);
                     }
                 }
+            }
+        }
+
+        private void UpdateFootstepAudio()
+        {
+            float horizontalSpeed = new Vector3(controller.velocity.x, 0f, controller.velocity.z).magnitude;
+
+            bool shouldPlay = horizontalSpeed > 0.01f && Grounded && !diving.IsDiving;
+
+
+            if (!shouldPlay)
+            {
+                footstepTimer = 0f;
+                
+                if (footstepAudio.isPlaying) footstepAudio.Stop();
+
+                return;
+                
+            }
+            float interval = horizontalSpeed > walkSpeed + 0.5f ? runFootstepInterval : walkFootstepInterval;
+
+            footstepTimer -= Time.deltaTime;
+
+            if (footstepTimer <= 0f)
+            {
+                footstepAudio.Stop();
+                footstepAudio.clip = grassFootstep;
+                footstepAudio.loop = false;
+                footstepAudio.Play();
+                footstepTimer = interval;
             }
         }
 
