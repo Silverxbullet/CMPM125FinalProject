@@ -1,16 +1,16 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class HintList : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    [SerializeField] private GameObject hintOverlay;
 
-    // Update is called once per frame
-    void Update()
+    private void Update()
     {
-        
+        if (hintOverlay == null || Keyboard.current == null)
+            return;
+
+        if (Keyboard.current.qKey.wasPressedThisFrame)
+            hintOverlay.SetActive(!hintOverlay.activeSelf);
     }
 }
