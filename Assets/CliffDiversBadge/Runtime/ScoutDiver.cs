@@ -7,6 +7,8 @@ namespace CliffDiversBadge
     {
         public DiveChallenge challenge;
         public Transform visual;
+        [SerializeField] private Animator scoutAnimator;
+        private static readonly int IsMoving = Animator.StringToHash("isMoving");
         public float walkSpeed = 5f;
         public float airSteerSpeed = 5f;
         public float forwardDiveSpeed = 6f;
@@ -39,9 +41,16 @@ namespace CliffDiversBadge
 
         private void Update()
         {
-            if (challenge == null || !challenge.CanMove) return;
+            if (challenge == null || !challenge.CanMove)
+            {
+                if (scoutAnimator != null)
+                    scoutAnimator.SetBool(IsMoving, false);
+
+                return;
+            }
+            
             if (challenge.State == DiveChallenge.Stage.Exploring && AtLaunchPad && ScoutInput.DivePressed)
-                Launch();
+            Launch();
 
             Vector2 input = ScoutInput.Move;
             // Stable integration at common frame rates; cap stalls instead of teleporting.
@@ -65,6 +74,17 @@ namespace CliffDiversBadge
                 }
                 if (diving) challenge.CheckTravel(before, transform.position, controller.center);
             }
+
+            if (scoutAnimator != null)
+            {
+                bool isWalking = challenge.CanMove &&
+                    challenge.State == DiveChallenge.Stage.Exploring &&
+                    controller.isGrounded &&
+                    input.sqrMagnitude > 0.01f;
+
+                scoutAnimator.SetBool(IsMoving, isWalking);
+            }
+
             if (visual != null)
             {
                 Quaternion target = challenge.State == DiveChallenge.Stage.Diving
