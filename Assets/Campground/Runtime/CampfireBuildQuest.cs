@@ -156,24 +156,24 @@ namespace Campground
 
             GUI.Box(new Rect(12f, Screen.height - 92f, width, 80f), GUIContent.none, panel);
             GUI.Label(new Rect(24f, Screen.height - 86f, width - 24f, 22f),
-                "ROCKS " + rocks + " / " + Needed + "     STICKS " + sticks + " / " + Needed, label);
+                Badgewood.CampLocalization.Text("ROCKS {0} / {1}     STICKS {2} / {1}", rocks, Needed, sticks), label);
             GUI.Label(new Rect(24f, Screen.height - 62f, width - 24f, 40f), Hint(), label);
         }
 
         private string Hint()
         {
-            if (built) return "Campfire built.";
+            if (built) return Badgewood.CampLocalization.Text("Campfire built.");
 
             Target target = FindTarget();
             if (target.kind == Kind.Campfire)
                 return rocks >= Needed && sticks >= Needed
-                    ? "Press F or click to build the campfire."
-                    : "Need " + (Needed - rocks) + " more rocks and " + (Needed - sticks) + " more sticks.";
+                    ? Badgewood.CampLocalization.Text("Press F or click to build the campfire.")
+                    : Badgewood.CampLocalization.Text("Need {0} more rocks and {1} more sticks.", Needed - rocks, Needed - sticks);
 
             if (target.transform != null)
-                return "Press F or click to pick up " + target.transform.name + ".";
+                return Badgewood.CampLocalization.Text(target.kind == Kind.Rock ? "Press F or click to pick up a rock." : "Press F or click to pick up a stick.");
 
-            return "Look at a rock or stick and press F or click.";
+            return Badgewood.CampLocalization.Text("Look at a rock or stick and press F or click.");
         }
     }
 }

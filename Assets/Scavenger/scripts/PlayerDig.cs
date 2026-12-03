@@ -11,6 +11,15 @@ public class PlayerDig : MonoBehaviour
     [SerializeField, Min(0.1f)] private float holeRadius = 2.5f;
     [SerializeField, Min(0.1f)] private float digDepth = 0.6f;
 
+    public void ConfigureFrom(PlayerDig template, Camera camera)
+    {
+        playerCamera = camera; digTerrain = template.digTerrain; dirtLayer = template.dirtLayer;
+        digRange = template.digRange; holeRadius = template.holeRadius; digDepth = template.digDepth;
+    }
+
+    private TerrainData ownedData;
+    private void OnDestroy(){if(ownedData!=null)Destroy(ownedData);}
+
     private void Awake()
     {
         if (digTerrain == null)
@@ -18,6 +27,7 @@ public class PlayerDig : MonoBehaviour
 
         // Clone the terrain data so digging only affects this play session.
         TerrainData runtimeData = Instantiate(digTerrain.terrainData);
+        ownedData = runtimeData;
         digTerrain.terrainData = runtimeData;
 
         if (digTerrain.TryGetComponent(out TerrainCollider terrainCollider))
@@ -26,7 +36,7 @@ public class PlayerDig : MonoBehaviour
 
     private void Update()
     {
-        if (Keyboard.current == null || !Keyboard.current.eKey.wasPressedThisFrame)
+        if (!Badgewood.CampGameFlow.CanInteract || Keyboard.current == null || !Keyboard.current.eKey.wasPressedThisFrame)
             return;
 
         if (playerCamera == null || digTerrain == null)

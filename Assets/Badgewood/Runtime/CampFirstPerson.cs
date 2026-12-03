@@ -29,10 +29,30 @@ namespace Badgewood
         public float Radius => controller.radius;
         public Vector3 BodyCenter => transform.TransformPoint(controller.center);
 
-        private void Awake() { controller = GetComponent<CharacterController>(); }
+        private void Awake()
+        {
+            controller = GetComponent<CharacterController>();
+            ConfigureFootsteps();
+        }
+
+        public void ConfigureFootsteps(AudioClip fallbackClip = null)
+        {
+            if (footstepAudio == null) footstepAudio = GetComponent<AudioSource>();
+            if (footstepAudio == null)
+            {
+                footstepAudio = gameObject.AddComponent<AudioSource>();
+                footstepAudio.volume = 0.6f;
+            }
+            footstepAudio.playOnAwake = false;
+            footstepAudio.loop = false;
+            footstepAudio.spatialBlend = 0f;
+            if (grassFootstep == null)
+                grassFootstep = footstepAudio.clip != null ? footstepAudio.clip : fallbackClip;
+        }
 
         public void Teleport(Vector3 position, float yaw = 0f, float lookPitch = 0f)
         {
+            StopFootsteps();
             if (controller == null) controller = GetComponent<CharacterController>();
             controller.enabled = false;
             transform.SetPositionAndRotation(position, Quaternion.Euler(0f, yaw, 0f));
@@ -45,10 +65,10 @@ namespace Badgewood
 
         private void Update()
         {
-            if (game == null || !game.GameplayActive || !Application.isFocused) return;
+            if (game == null || !game.GameplayActive || !Application.isFocused) { StopFootsteps(); return; }
 #if UNITY_EDITOR
             UnityEditor.EditorWindow focused = UnityEditor.EditorWindow.focusedWindow;
-            if (focused == null || focused.GetType().Name != "GameView") return;
+            if (focused == null || focused.GetType().Name != "GameView") { StopFootsteps(); return; }
 #endif
             Keyboard keys = Keyboard.current;
             Mouse mouse = Mouse.current;
@@ -103,10 +123,10 @@ namespace Badgewood
                 CollisionFlags collisions = controller.Move(velocity * dt);
                 if ((collisions & CollisionFlags.Above) != 0 && verticalSpeed > 0f) verticalSpeed = 0f;
                 if (inDive) diving.CheckTravel(before, BodyCenter, transform.position);
-                else if (transform.position.y < 5f)
+                else if (transform.position.y < game.FallLimit)
                 {
-                    Teleport(spawnPoint);
-                    game.Notify("Back at camp. Follow the marked trails to the activities.");
+                    Teleport(game.WorldSpawn);
+                    game.Notify(game.InScavenger ? "Back at the scavenger trail." : "Back at camp. Follow the marked trails to the activities.");
                 }
             }
             UpdateFootstepAudio();
@@ -125,39 +145,44 @@ namespace Badgewood
             }
         }
 
+        private void StopFootsteps()
+        {
+            footstepTimer = 0f;
+            if (footstepAudio != null && footstepAudio.isPlaying) footstepAudio.Stop();
+        }
+
         private void UpdateFootstepAudio()
         {
-            float horizontalSpeed = new Vector3(controller.velocity.x, 0f, controller.velocity.z).magnitude;
-
-            bool shouldPlay = horizontalSpeed > 0.01f && Grounded && !diving.IsDiving;
-
-
-            if (!shouldPlay)
+            // Audio is optional: a missing source or clip must never interrupt movement/input.
+            if (controller == null || footstepAudio == null || grassFootstep == null || !footstepAudio.isActiveAndEnabled)
             {
-                footstepTimer = 0f;
-                
-                if (footstepAudio.isPlaying) footstepAudio.Stop();
-
+                StopFootsteps();
                 return;
-                
             }
+            float horizontalSpeed = new Vector3(controller.velocity.x, 0f, controller.velocity.z).magnitude;
+            bool shouldPlay = game != null && game.GameplayInputAllowed && horizontalSpeed > 0.01f && Grounded && !diving.IsDiving;
+            if (!shouldPlay) { StopFootsteps(); return; }
+
             float interval = horizontalSpeed > walkSpeed + 0.5f ? runFootstepInterval : walkFootstepInterval;
-
             footstepTimer -= Time.deltaTime;
-
             if (footstepTimer <= 0f)
             {
                 footstepAudio.Stop();
                 footstepAudio.clip = grassFootstep;
-                footstepAudio.loop = false;
                 footstepAudio.Play();
-                footstepTimer = interval;
+                footstepTimer = Mathf.Max(0.05f, interval);
             }
         }
 
+        private void OnDisable() { StopFootsteps(); }
+
         private void OnApplicationFocus(bool focus)
         {
-            if (!focus && game != null) game.Pause();
+            if (!focus)
+            {
+                StopFootsteps();
+                if (game != null) game.Pause();
+            }
         }
     }
 }

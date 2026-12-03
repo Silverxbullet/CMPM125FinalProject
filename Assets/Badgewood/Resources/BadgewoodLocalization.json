@@ -1,0 +1,668 @@
+{
+  "translations": [
+    {
+      "english": "CAMP BADGEWOOD",
+      "french": "CAMP BADGEWOOD"
+    },
+    {
+      "english": "A SUMMER OF SMALL ADVENTURES",
+      "french": "UN ÉTÉ DE PETITES AVENTURES"
+    },
+    {
+      "english": "START ADVENTURE",
+      "french": "COMMENCER L’AVENTURE"
+    },
+    {
+      "english": "CONTINUE ADVENTURE",
+      "french": "CONTINUER L’AVENTURE"
+    },
+    {
+      "english": "OPTIONS",
+      "french": "OPTIONS"
+    },
+    {
+      "english": "HELP & CONTROLS",
+      "french": "AIDE ET COMMANDES"
+    },
+    {
+      "english": "CREDITS",
+      "french": "CRÉDITS"
+    },
+    {
+      "english": "QUIT GAME",
+      "french": "QUITTER LE JEU"
+    },
+    {
+      "english": "Welcome Campers, enjoy your Stay!",
+      "french": "Bienvenue au camp, profitez de votre séjour !"
+    },
+    {
+      "english": "Build a campfire. Spot the birds.\nFollow the woodland trail and take the leap.",
+      "french": "Construisez un feu de camp. Observez les oiseaux.\nSuivez le sentier et faites le grand saut."
+    },
+    {
+      "english": "EXPLORE  /  CREATE  /  COLLECT",
+      "french": "EXPLORER  /  CRÉER  /  COLLECTIONNER"
+    },
+    {
+      "english": "TAKE A BREATHER",
+      "french": "FAITES UNE PAUSE"
+    },
+    {
+      "english": "Your adventure is paused.",
+      "french": "Votre aventure est en pause."
+    },
+    {
+      "english": "RESUME",
+      "french": "REPRENDRE"
+    },
+    {
+      "english": "MAIN MENU",
+      "french": "MENU PRINCIPAL"
+    },
+    {
+      "english": "The camp will be here\nwhen you're ready.",
+      "french": "Le camp vous attendra\nquand vous serez prêts."
+    },
+    {
+      "english": "MAKE YOURSELF COMFORTABLE",
+      "french": "INSTALLEZ-VOUS CONFORTABLEMENT"
+    },
+    {
+      "english": "Settings are saved on this device.",
+      "french": "Les paramètres sont enregistrés sur cet appareil."
+    },
+    {
+      "english": "Language",
+      "french": "Langue"
+    },
+    {
+      "english": "English",
+      "french": "English"
+    },
+    {
+      "english": "Mouse sensitivity",
+      "french": "Sensibilité de la souris"
+    },
+    {
+      "english": "Master volume",
+      "french": "Volume général"
+    },
+    {
+      "english": "Field of view",
+      "french": "Champ de vision"
+    },
+    {
+      "english": "Invert vertical mouse look",
+      "french": "Inverser l’axe vertical de la souris"
+    },
+    {
+      "english": "Fullscreen (desktop build)",
+      "french": "Plein écran (version ordinateur)"
+    },
+    {
+      "english": "BACK",
+      "french": "RETOUR"
+    },
+    {
+      "english": "YOUR FIELD GUIDE",
+      "french": "VOTRE GUIDE DU CAMP"
+    },
+    {
+      "english": "Explore the campground and earn the three activity badges.",
+      "french": "Explorez le camp et obtenez les trois badges d’activité."
+    },
+    {
+      "english": "MADE AROUND THE CAMPFIRE",
+      "french": "CRÉÉ AUTOUR DU FEU DE CAMP"
+    },
+    {
+      "english": "A CMPM 125 group project",
+      "french": "Un projet de groupe CMPM 125"
+    },
+    {
+      "english": "To be added\n\nTHIRD-PARTY ART\nLow-Poly Simple Nature Pack — JustCreate\nLow Poly: Woods Lifestyle — Rad-Coders\nLiving Birds — included bird asset pack\nSkybox Extended Shader — BOXOPHOBIC\n\nBuilt with Unity. Asset attribution is also included in the project README.",
+      "french": "À ajouter\n\nRESSOURCES GRAPHIQUES TIERCES\nLow-Poly Simple Nature Pack — JustCreate\nLow Poly: Woods Lifestyle — Rad-Coders\nLiving Birds — pack d’oiseaux inclus\nSkybox Extended Shader — BOXOPHOBIC\n\nCréé avec Unity. Les crédits des ressources figurent aussi dans le README du projet."
+    },
+    {
+      "english": "THE CLIFF DIVER'S TRAIL",
+      "french": "LE PARCOURS DE PLONGEON"
+    },
+    {
+      "english": "Three stages. One hard-earned badge.",
+      "french": "Trois niveaux. Un badge bien mérité."
+    },
+    {
+      "english": "NEXT STAGE",
+      "french": "NIVEAU SUIVANT"
+    },
+    {
+      "english": "RETRY STAGE",
+      "french": "RÉESSAYER LE NIVEAU"
+    },
+    {
+      "english": "RETURN TO CAMP",
+      "french": "RETOURNER AU CAMP"
+    },
+    {
+      "english": "Enter: continue / retry     R: retry",
+      "french": "Entrée : continuer / réessayer     R : réessayer"
+    },
+    {
+      "english": "CLIFF DIVING  /  STAGE {0} OF 3",
+      "french": "PLONGEON  /  NIVEAU {0} SUR 3"
+    },
+    {
+      "english": "{0}   •   Rings {1} / {2}   •   R: retry",
+      "french": "{0}   •   Anneaux {1} / {2}   •   R : réessayer"
+    },
+    {
+      "english": "SPACE: dive   •   Stage {0} — {1}",
+      "french": "ESPACE : plonger   •   Niveau {0} — {1}"
+    },
+    {
+      "english": "Explore the trails   •   F / click: interact   •   Esc: pause",
+      "french": "Explorez les sentiers   •   F / clic : interagir   •   Échap : pause"
+    },
+    {
+      "english": "BADGES  {0} / 3\nCliff stages  {1} / 3",
+      "french": "BADGES  {0} / 3\nNiveaux de plongeon  {1} / 3"
+    },
+    {
+      "english": "     Birds  {0} / 5",
+      "french": "     Oiseaux  {0} / 5"
+    },
+    {
+      "english": "Campfire  built",
+      "french": "Feu de camp  construit"
+    },
+    {
+      "english": "Campfire  {0}/5 rocks  ·  {1}/5 sticks",
+      "french": "Feu de camp  {0}/5 pierres  ·  {1}/5 branches"
+    },
+    {
+      "english": "CLIFF DIVER BADGE EARNED",
+      "french": "BADGE DE PLONGEON OBTENU"
+    },
+    {
+      "english": "STAGE {0} COMPLETE",
+      "french": "NIVEAU {0} TERMINÉ"
+    },
+    {
+      "english": "TAKE ANOTHER LEAP",
+      "french": "TENTEZ UN NOUVEAU SAUT"
+    },
+    {
+      "english": "Rings: {0} / {1}     Attempts: {2}",
+      "french": "Anneaux : {0} / {1}     Tentatives : {2}"
+    },
+    {
+      "english": "PLAY AGAIN",
+      "french": "REJOUER"
+    },
+    {
+      "english": "You've already observed that bird. Look for another one.",
+      "french": "Vous avez déjà observé cet oiseau. Cherchez-en un autre."
+    },
+    {
+      "english": "Bird Watching Badge earned!",
+      "french": "Badge d’observation des oiseaux obtenu !"
+    },
+    {
+      "english": "Bird observed — {0} / 5",
+      "french": "Oiseau observé — {0} / 5"
+    },
+    {
+      "english": "You can close this browser tab to leave the game.",
+      "french": "Vous pouvez fermer cet onglet pour quitter le jeu."
+    },
+    {
+      "english": "Back at camp. Follow the marked trails to the activities.",
+      "french": "De retour au camp. Suivez les sentiers balisés vers les activités."
+    },
+    {
+      "english": "Aim through the openings. A / D steers; forward motion is automatic.",
+      "french": "Visez le centre des anneaux. A / D pour vous diriger ; vous avancez automatiquement."
+    },
+    {
+      "english": "Missed ring {0}. Pass through the open center.",
+      "french": "Anneau {0} manqué. Passez par le centre."
+    },
+    {
+      "english": "Every ring cleared, with a clean lake landing!",
+      "french": "Tous les anneaux franchis et une belle arrivée dans le lac !"
+    },
+    {
+      "english": "You landed safely, but missed one or more rings.",
+      "french": "Vous êtes arrivés dans le lac, mais avez manqué un ou plusieurs anneaux."
+    },
+    {
+      "english": "Land inside the lake to finish the stage.",
+      "french": "Atterrissez dans le lac pour terminer le niveau."
+    },
+    {
+      "english": "Outside the course. Retry from the launch pad.",
+      "french": "Vous êtes hors du parcours. Réessayez depuis la plateforme."
+    },
+    {
+      "english": "Stage {0}: {1}. Walk onto the yellow pad and press Space.",
+      "french": "Niveau {0} : {1}. Allez sur la plateforme jaune et appuyez sur Espace."
+    },
+    {
+      "english": "Cliff Diver Badge earned! Continue exploring camp.",
+      "french": "Badge de plongeon obtenu ! Continuez à explorer le camp."
+    },
+    {
+      "english": "Course progress kept. Return to the cliff whenever you're ready.",
+      "french": "Progression conservée. Revenez à la falaise quand vous serez prêts."
+    },
+    {
+      "english": "First Leap",
+      "french": "Premier saut"
+    },
+    {
+      "english": "Woodland Weave",
+      "french": "Slalom forestier"
+    },
+    {
+      "english": "Eagle Run",
+      "french": "Le vol de l’aigle"
+    },
+    {
+      "english": "ROCKS {0} / {1}     STICKS {2} / {1}",
+      "french": "PIERRES {0} / {1}     BRANCHES {2} / {1}"
+    },
+    {
+      "english": "Campfire built.",
+      "french": "Feu de camp construit."
+    },
+    {
+      "english": "Press F or click to build the campfire.",
+      "french": "Appuyez sur F ou cliquez pour construire le feu de camp."
+    },
+    {
+      "english": "Need {0} more rocks and {1} more sticks.",
+      "french": "Il manque {0} pierres et {1} branches."
+    },
+    {
+      "english": "Press F or click to pick up a rock.",
+      "french": "Appuyez sur F ou cliquez pour ramasser une pierre."
+    },
+    {
+      "english": "Press F or click to pick up a stick.",
+      "french": "Appuyez sur F ou cliquez pour ramasser une branche."
+    },
+    {
+      "english": "Look at a rock or stick and press F or click.",
+      "french": "Visez une pierre ou une branche, puis appuyez sur F ou cliquez."
+    },
+    {
+      "english": "BIRD WATCHING",
+      "french": "OBSERVATION DES OISEAUX"
+    },
+    {
+      "english": "Birds Seen: {0}/{1}",
+      "french": "Oiseaux observés : {0}/{1}"
+    },
+    {
+      "english": "Bird Watching Badge Earned!",
+      "french": "Badge d’observation des oiseaux obtenu !"
+    },
+    {
+      "english": "CLIFF-DIVER'S BADGE",
+      "french": "BADGE DE PLONGEON"
+    },
+    {
+      "english": "Collectibles: {0} / {1}     Attempt: {2}",
+      "french": "Anneaux : {0} / {1}     Tentative : {2}"
+    },
+    {
+      "english": "Collect every gold ring, then land in the lake.",
+      "french": "Franchissez tous les anneaux dorés, puis atterrissez dans le lac."
+    },
+    {
+      "english": "SPACE: dive!  |  Aim for the gold rings below.",
+      "french": "ESPACE : plonger !  |  Visez les anneaux dorés en contrebas."
+    },
+    {
+      "english": "WASD / arrows: walk to the yellow launch pad.",
+      "french": "WASD / flèches : rejoignez la plateforme jaune."
+    },
+    {
+      "english": "A / D: steer sideways    W / S: adjust forward speed",
+      "french": "A / D : se diriger    W / S : ajuster la vitesse"
+    },
+    {
+      "english": "    R: retry",
+      "french": "    R : réessayer"
+    },
+    {
+      "english": "All rings collected! Press R to play again.",
+      "french": "Tous les anneaux franchis ! Appuyez sur R pour rejouer."
+    },
+    {
+      "english": "Returning to the cliff...",
+      "french": "Retour à la falaise…"
+    },
+    {
+      "english": "Cliff-diver's Badge acquired!",
+      "french": "Badge de plongeon obtenu !"
+    },
+    {
+      "english": "Missed {0} collectible(s). Try again!",
+      "french": "{0} anneau(x) manqué(s). Réessayez !"
+    },
+    {
+      "english": "You missed the lake. Try again!",
+      "french": "Vous avez manqué le lac. Réessayez !"
+    },
+    {
+      "english": "Outside the course. Try again!",
+      "french": "Vous êtes hors du parcours. Réessayez !"
+    },
+    {
+      "english": "SCOUT CAMP\nCLIFF-DIVER'S BADGE",
+      "french": "CAMP SCOUT\nBADGE DE PLONGEON"
+    },
+    {
+      "english": "SCOUT CAMP\n\nCLIFF-DIVER'S BADGE",
+      "french": "CAMP SCOUT\n\nBADGE DE PLONGEON"
+    },
+    {
+      "english": "DIVE\nSPACE",
+      "french": "PLONGER\nESPACE"
+    },
+    {
+      "english": "DIVE\n\nSPACE",
+      "french": "PLONGER\n\nESPACE"
+    },
+    {
+      "english": "CAMP COMMONS",
+      "french": "PLACE DU CAMP"
+    },
+    {
+      "english": "EXPLORE  /  CREATE  /  EARN BADGES",
+      "french": "EXPLORER  /  CRÉER  /  GAGNER DES BADGES"
+    },
+    {
+      "english": "YOUR NEXT ADVENTURE STARTS HERE",
+      "french": "VOTRE PROCHAINE AVENTURE COMMENCE ICI"
+    },
+    {
+      "english": "CLIFF DIVING",
+      "french": "PLONGEON"
+    },
+    {
+      "english": "CAMPFIRE",
+      "french": "FEU DE CAMP"
+    },
+    {
+      "english": "CAMPFIRE WORK AREA",
+      "french": "ATELIER DU FEU DE CAMP"
+    },
+    {
+      "english": "ACTIVITY 3",
+      "french": "ACTIVITÉ 3"
+    },
+    {
+      "english": "ACTIVITY 4",
+      "french": "ACTIVITÉ 4"
+    },
+    {
+      "english": "ACTIVITY 5",
+      "french": "ACTIVITÉ 5"
+    },
+    {
+      "english": "Blue",
+      "french": "Bleu"
+    },
+    {
+      "english": "Yellow",
+      "french": "Jaune"
+    },
+    {
+      "english": "Pink",
+      "french": "Rose"
+    },
+    {
+      "english": "Brown",
+      "french": "Marron"
+    },
+    {
+      "english": "Scavenger Hunt",
+      "french": "Chasse au trésor"
+    },
+    {
+      "english": "E to Dig",
+      "french": "E pour creuser"
+    },
+    {
+      "english": "right here v",
+      "french": "juste ici v"
+    },
+    {
+      "english": "Entrance",
+      "french": "Entrée"
+    },
+    {
+      "english": "Commons",
+      "french": "Place du camp"
+    },
+    {
+      "english": "Campfire",
+      "french": "Feu de camp"
+    },
+    {
+      "english": "Cliff diving",
+      "french": "Plongeon"
+    },
+    {
+      "english": "Overview",
+      "french": "Vue d’ensemble"
+    },
+    {
+      "english": "CAMP TOUR  |  {0}\nWASD / arrows: fly   |   Q / E: down / up\nHold right mouse: look   |   Esc: release cursor\nShift: faster   |   Ctrl: slower   |   Wheel: speed\n1 Entrance  2 Commons  3 Campfire  4 Cliff  5 Overview\nR: reset   |   F1: hide controls   |   {1} m/s",
+      "french": "VISITE DU CAMP  |  {0}\nWASD / flèches : voler   |   Q / E : descendre / monter\nClic droit maintenu : regarder   |   Échap : libérer la souris\nMaj : accélérer   |   Ctrl : ralentir   |   Molette : vitesse\n1 Entrée  2 Place  3 Feu  4 Falaise  5 Vue d’ensemble\nR : réinitialiser   |   F1 : masquer les commandes   |   {1} m/s"
+    },
+    {
+      "english": "ACHIEVEMENTS",
+      "french": "SUCCÈS"
+    },
+    {
+      "english": "CAMP BADGES",
+      "french": "BADGES DU CAMP"
+    },
+    {
+      "english": "Birdwatcher",
+      "french": "Ami des oiseaux"
+    },
+    {
+      "english": "Firekeeper",
+      "french": "Gardien du feu"
+    },
+    {
+      "english": "Cliff Diver",
+      "french": "Plongeur des falaises"
+    },
+    {
+      "english": "Treasure Scout",
+      "french": "Chercheur de trésors"
+    },
+    {
+      "english": "First Flight",
+      "french": "Premier envol"
+    },
+    {
+      "english": "A Little Secret",
+      "french": "Un petit secret"
+    },
+    {
+      "english": "Happy Camper",
+      "french": "Campeur accompli"
+    },
+    {
+      "english": "Observe five different birds and earn the Bird Watching Badge.",
+      "french": "Observez cinq oiseaux différents pour obtenir le badge d’observation."
+    },
+    {
+      "english": "Gather the supplies and build the campfire.",
+      "french": "Rassemblez les matériaux et construisez le feu de camp."
+    },
+    {
+      "english": "Complete all three cliff-diving stages.",
+      "french": "Terminez les trois niveaux de plongeon."
+    },
+    {
+      "english": "Find every item in the scavenger hunt.",
+      "french": "Trouvez tous les objets de la chasse au trésor."
+    },
+    {
+      "english": "Complete each of the three diving stages on its very first attempt in one stay.",
+      "french": "Réussissez chacun des trois niveaux de plongeon dès sa première tentative, pendant le même séjour."
+    },
+    {
+      "english": "Find the hidden golden keepsake somewhere in camp.",
+      "french": "Trouvez le souvenir doré caché quelque part dans le camp."
+    },
+    {
+      "english": "Earn all four activity badges during one stay.",
+      "french": "Obtenez les quatre badges d’activité pendant le même séjour."
+    },
+    {
+      "english": "BADGE EARNED",
+      "french": "BADGE OBTENU"
+    },
+    {
+      "english": "ACHIEVEMENT UNLOCKED",
+      "french": "SUCCÈS DÉBLOQUÉ"
+    },
+    {
+      "english": "EARNED",
+      "french": "OBTENU"
+    },
+    {
+      "english": "LOCKED",
+      "french": "VERROUILLÉ"
+    },
+    {
+      "english": "IN PROGRESS",
+      "french": "EN COURS"
+    },
+    {
+      "english": "{0} / {1} collected",
+      "french": "{0} / {1} obtenus"
+    },
+    {
+      "english": "Birds observed: {0} / 5",
+      "french": "Oiseaux observés : {0} / 5"
+    },
+    {
+      "english": "Rocks: {0} / 5   •   Sticks: {1} / 5",
+      "french": "Pierres : {0} / 5   •   Branches : {1} / 5"
+    },
+    {
+      "english": "Diving stages: {0} / 3",
+      "french": "Niveaux de plongeon : {0} / 3"
+    },
+    {
+      "english": "Hidden items: {0} / {1}",
+      "french": "Objets cachés : {0} / {1}"
+    },
+    {
+      "english": "Time at camp: {0}",
+      "french": "Temps au camp : {0}"
+    },
+    {
+      "english": "Bird Watching",
+      "french": "Observation des oiseaux"
+    },
+    {
+      "english": "Campfire Building",
+      "french": "Construction du feu"
+    },
+    {
+      "english": "Cliff Diving",
+      "french": "Plongeon"
+    },
+    {
+      "english": "SCAVENGER HUNT",
+      "french": "CHASSE AU TRÉSOR"
+    },
+    {
+      "english": "F: view badge progress",
+      "french": "F : consulter les badges"
+    },
+    {
+      "english": "F: read the badge board",
+      "french": "F : consulter le tableau des badges"
+    },
+    {
+      "english": "F: enter the scavenger hunt",
+      "french": "F : commencer la chasse au trésor"
+    },
+    {
+      "english": "F: take the keepsake",
+      "french": "F : prendre le souvenir"
+    },
+    {
+      "english": "Bird observed.",
+      "french": "Oiseau observé."
+    },
+    {
+      "english": "Item found.",
+      "french": "Objet trouvé."
+    },
+    {
+      "english": "A STAY TO REMEMBER",
+      "french": "UN SÉJOUR INOUBLIABLE"
+    },
+    {
+      "english": "Congratulations, camper!",
+      "french": "Félicitations !"
+    },
+    {
+      "english": "All four badges earned.\nWe hope you enjoyed your stay at camp!",
+      "french": "Les quatre badges sont obtenus.\nNous espérons que vous avez apprécié votre séjour !"
+    },
+    {
+      "english": "LOADING...",
+      "french": "CHARGEMENT…"
+    },
+    {
+      "english": "START A NEW STAY",
+      "french": "COMMENCER UN NOUVEAU SÉJOUR"
+    },
+    {
+      "english": "A / D: steer   •   R: retry   •   Esc: pause",
+      "french": "A / D : se diriger   •   R : réessayer   •   Échap : pause"
+    },
+    {
+      "english": "WASD: walk   •   E: dig / find   •   B: return to camp   •   Esc: pause",
+      "french": "WASD : marcher   •   E : creuser / trouver   •   B : retour au camp   •   Échap : pause"
+    },
+    {
+      "english": "WASD: walk   •   Space: jump   •   Shift: run   •   Esc: pause",
+      "french": "WASD : marcher   •   Espace : sauter   •   Maj : courir   •   Échap : pause"
+    },
+    {
+      "english": "The scavenger scene is not included in this build.",
+      "french": "La scène de chasse au trésor n’est pas incluse dans cette version."
+    },
+    {
+      "english": "The scavenger hunt could not be opened.",
+      "french": "Impossible d’ouvrir la chasse au trésor."
+    },
+    {
+      "english": "CAMPGROUND CONTROLS\n\nWASD / arrows    Walk\nMouse    Look around\nSpace    Jump\nShift    Run\nF / left click    Collect campfire supplies\nLeft click    Observe a bird under the crosshair\nEscape    Pause / release the mouse\nF    Read a board or inspect a discovery",
+      "french": "COMMANDES DU CAMP\n\nWASD / flèches    Marcher\nSouris    Regarder autour de vous\nEspace    Sauter\nMaj    Courir\nF / clic gauche    Ramasser du matériel pour le feu\nClic gauche    Observer un oiseau dans le viseur\nÉchap    Pause / libérer la souris\nF    Consulter un tableau ou examiner une découverte"
+    },
+    {
+      "english": "To be added\n\nTHIRD-PARTY ART\nLow-Poly Simple Nature Pack — JustCreate\nLow Poly: Woods Lifestyle — Rad-Coders\nLiving Birds — included bird asset pack\nSkybox Extended Shader — BOXOPHOBIC\nAudio effects — supplied project sound files\n\nBuilt with Unity. Asset attribution is also included in the project README.",
+      "french": "À ajouter\n\nRESSOURCES GRAPHIQUES TIERCES\nLow-Poly Simple Nature Pack — JustCreate\nLow Poly: Woods Lifestyle — Rad-Coders\nLiving Birds — pack d’oiseaux inclus\nSkybox Extended Shader — BOXOPHOBIC\nEffets audio — fichiers fournis pour le projet\n\nCréé avec Unity. Les crédits des ressources figurent aussi dans le README du projet."
+    },
+    {
+      "english": "Back at the scavenger trail.",
+      "french": "De retour sur le sentier de la chasse au trésor."
+    }
+  ]
+}

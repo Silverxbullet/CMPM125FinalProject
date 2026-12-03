@@ -6,11 +6,14 @@ public class PlayerFind : MonoBehaviour
     [SerializeField] private Camera playerCamera;
     [SerializeField, Min(0.1f)] private float findRange = 3f;
 
+    public float FindRange => findRange;
+    public void Configure(Camera camera, float range) { playerCamera = camera; findRange = range; }
+
     public int FoundCount { get; private set; }
 
     private void Update()
     {
-        if (playerCamera == null ||
+        if (!Badgewood.CampGameFlow.CanInteract || playerCamera == null ||
             Keyboard.current == null ||
             !Keyboard.current.eKey.wasPressedThisFrame)
         {

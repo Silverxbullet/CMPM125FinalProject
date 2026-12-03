@@ -19,6 +19,7 @@ namespace CliffDiversBadge
         public int Collected { get; private set; }
         public int Attempts { get; private set; }
         private string result;
+        private object[] resultArguments;
         private GUIStyle heading, body, panel, small;
 
         private void Start() { ResetAttempt(); }
@@ -70,11 +71,13 @@ namespace CliffDiversBadge
                 {
                     State = Stage.BadgeEarned;
                     result = "Cliff-diver's Badge acquired!";
+                    resultArguments = null;
                 }
                 else
                 {
                     State = Stage.Resetting;
-                    result = inLake ? "Missed " + (collectibles.Length - Collected) + " collectible(s). Try again!"
+                    resultArguments = new object[] { collectibles.Length - Collected };
+                    result = inLake ? "Missed {0} collectible(s). Try again!"
                         : "You missed the lake. Try again!";
                     StartCoroutine(Retry());
                 }
@@ -83,6 +86,7 @@ namespace CliffDiversBadge
             {
                 State = Stage.Resetting;
                 result = "Outside the course. Try again!";
+                resultArguments = null;
                 StartCoroutine(Retry());
             }
         }
@@ -108,24 +112,23 @@ namespace CliffDiversBadge
             Matrix4x4 previous = GUI.matrix;
             GUI.matrix = Matrix4x4.Scale(new Vector3(Screen.width / 1280f, Screen.height / 720f, 1f));
             GUI.Box(new Rect(24, 24, 530, 155), GUIContent.none, panel);
-            GUI.Label(new Rect(44, 38, 490, 40), "CLIFF-DIVER'S BADGE", heading);
-            GUI.Label(new Rect(44, 82, 490, 32), "Collectibles: " + Collected + " / " + collectibles.Length +
-                "     Attempt: " + Attempts, body);
-            GUI.Label(new Rect(44, 120, 490, 48), "Collect every gold ring, then land in the lake.", small);
+            GUI.Label(new Rect(44, 38, 490, 40), Badgewood.CampLocalization.Text("CLIFF-DIVER'S BADGE"), heading);
+            GUI.Label(new Rect(44, 82, 490, 32), Badgewood.CampLocalization.Text("Collectibles: {0} / {1}     Attempt: {2}", Collected, collectibles.Length, Attempts), body);
+            GUI.Label(new Rect(44, 120, 490, 48), Badgewood.CampLocalization.Text("Collect every gold ring, then land in the lake."), small);
 
             string hint = State == Stage.Exploring
                 ? (player.AtLaunchPad ? "SPACE: dive!  |  Aim for the gold rings below."
                     : "WASD / arrows: walk to the yellow launch pad.")
                 : "A / D: steer sideways    W / S: adjust forward speed";
             GUI.Box(new Rect(200, 638, 880, 56), GUIContent.none, panel);
-            GUI.Label(new Rect(220, 652, 840, 32), hint + "    R: retry", small);
+            GUI.Label(new Rect(220, 652, 840, 32), Badgewood.CampLocalization.Text(hint) + Badgewood.CampLocalization.Text("    R: retry"), small);
             if (State == Stage.Resetting || State == Stage.BadgeEarned)
             {
                 GUI.Box(new Rect(280, 270, 720, 168), GUIContent.none, panel);
-                GUI.Label(new Rect(306, 290, 670, 76), result, heading);
-                GUI.Label(new Rect(306, 370, 670, 40), State == Stage.BadgeEarned
+                GUI.Label(new Rect(306, 290, 670, 76), Badgewood.CampLocalization.Text(result, resultArguments), heading);
+                GUI.Label(new Rect(306, 370, 670, 40), Badgewood.CampLocalization.Text(State == Stage.BadgeEarned
                     ? "All rings collected! Press R to play again."
-                    : "Returning to the cliff...", body);
+                    : "Returning to the cliff..."), body);
             }
             GUI.matrix = previous;
         }

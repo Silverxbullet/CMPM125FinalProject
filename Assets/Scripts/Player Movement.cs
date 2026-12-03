@@ -21,11 +21,12 @@ public class PlayerMovement : MonoBehaviour
 
     private void Start()
     {
-        Cursor.lockState = CursorLockMode.Locked;
+        if (Badgewood.CampGameFlow.Instance == null) Cursor.lockState = CursorLockMode.Locked;
     }
 
     private void Update()
     {
+        if (Badgewood.CampGameFlow.Instance != null) return;
         Keyboard keyboard = Keyboard.current;
         Mouse mouse = Mouse.current;
 
