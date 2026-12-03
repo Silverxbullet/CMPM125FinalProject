@@ -20,11 +20,11 @@ namespace Campground
             public Transform transform;
             public Kind kind;
         }
-
-        [Tooltip("Campfire to build. The rocks and sticks around it are found automatically.")]
+        
         [SerializeField] private Transform campfire;
 
         private readonly List<Target> targets = new List<Target>();
+        private Renderer[] campfireRenderers;
         private Camera view;
         private bool interactHeld;
         private bool built;
@@ -33,10 +33,6 @@ namespace Campground
         public bool Completed => built;
         public int Rocks => rocks;
         public int Sticks => sticks;
-        public string CurrentHint => Hint();
-        public bool Near(Vector3 point) => campfire != null && Vector3.Distance(point, campfire.position) < 20f;
-        private GUIStyle panel;
-        private GUIStyle label;
 
         private void Start()
         {
@@ -49,14 +45,15 @@ namespace Campground
                 return;
             }
 
+            campfireRenderers = campfire.GetComponentsInChildren<Renderer>();
             targets.Add(new Target { transform = campfire, kind = Kind.Campfire });
             foreach (Transform t in FindObjectsByType<Transform>(FindObjectsInactive.Exclude))
             {
                 if (t == campfire || t.IsChildOf(campfire)) continue;
                 if (Vector3.Distance(t.position, campfire.position) > PickupRadius) continue;
 
-                if (t.name.StartsWith("Campfire Rock")) targets.Add(new Target { transform = t, kind = Kind.Rock });
-                else if (t.name.StartsWith("Campfire Branch")) targets.Add(new Target { transform = t, kind = Kind.Stick });
+                if (t.name.StartsWith("Campfire Rock ")) targets.Add(new Target { transform = t, kind = Kind.Rock });
+                else if (t.name.StartsWith("Campfire Branch ")) targets.Add(new Target { transform = t, kind = Kind.Stick });
             }
         }
 
@@ -103,7 +100,18 @@ namespace Campground
                 if (target.transform == null || !target.transform.gameObject.activeInHierarchy) continue;
                 if (target.kind == Kind.Campfire && built) continue;
 
-                Vector3 delta = target.transform.position - origin;
+                Vector3 position = target.transform.position;
+                if (target.kind == Kind.Campfire)
+                {
+                    if (campfireRenderers.Length > 0)
+                    {
+                        Bounds bounds = campfireRenderers[0].bounds;
+                        for (int i = 1; i < campfireRenderers.Length; i++) bounds.Encapsulate(campfireRenderers[i].bounds);
+                        position = bounds.center;
+                    }
+                }
+
+                Vector3 delta = position - origin;
                 if (delta.sqrMagnitude > Reach * Reach) continue;
 
                 float angle = Vector3.Angle(forward, delta);
@@ -139,41 +147,6 @@ namespace Campground
             }
 
             Debug.Log("CampfireBuildQuest: campfire built.", this);
-        }
-
-        private void OnGUI()
-        {
-            if (Badgewood.CampGameFlow.Instance != null) return;
-            if (panel == null)
-            {
-                panel = new GUIStyle(GUI.skin.box);
-                label = new GUIStyle(GUI.skin.label) { fontSize = 14 };
-                label.normal.textColor = Color.white;
-            }
-
-            float width = Mathf.Min(420f, Screen.width - 24f);
-            if (width < 180f) return;
-
-            GUI.Box(new Rect(12f, Screen.height - 92f, width, 80f), GUIContent.none, panel);
-            GUI.Label(new Rect(24f, Screen.height - 86f, width - 24f, 22f),
-                Badgewood.CampLocalization.Text("ROCKS {0} / {1}     STICKS {2} / {1}", rocks, Needed, sticks), label);
-            GUI.Label(new Rect(24f, Screen.height - 62f, width - 24f, 40f), Hint(), label);
-        }
-
-        private string Hint()
-        {
-            if (built) return Badgewood.CampLocalization.Text("Campfire built.");
-
-            Target target = FindTarget();
-            if (target.kind == Kind.Campfire)
-                return rocks >= Needed && sticks >= Needed
-                    ? Badgewood.CampLocalization.Text("Press F or click to build the campfire.")
-                    : Badgewood.CampLocalization.Text("Need {0} more rocks and {1} more sticks.", Needed - rocks, Needed - sticks);
-
-            if (target.transform != null)
-                return Badgewood.CampLocalization.Text(target.kind == Kind.Rock ? "Press F or click to pick up a rock." : "Press F or click to pick up a stick.");
-
-            return Badgewood.CampLocalization.Text("Look at a rock or stick and press F or click.");
         }
     }
 }
