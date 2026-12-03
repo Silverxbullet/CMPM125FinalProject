@@ -55,13 +55,13 @@ public class BirdWatchingQuest : MonoBehaviour
         if (questVisible && !completed)
         {
             GUI.Box(new Rect(12f, 12f, 240f, 65f), GUIContent.none, panel);
-            GUI.Label(new Rect(24f, 18f, 220f, 25f), "BIRD WATCHING", label);
-            GUI.Label(new Rect(24f, 42f, 220f, 25f), $"Birds Seen: {birdsSeen}/{Needed}", label);
+            GUI.Label(new Rect(24f, 18f, 220f, 25f), Badgewood.CampLocalization.Text("BIRD WATCHING"), label);
+            GUI.Label(new Rect(24f, 42f, 220f, 25f), Badgewood.CampLocalization.Text("Birds Seen: {0}/{1}", birdsSeen, Needed), label);
         }
 
         if (completed && notificationTimer > 0f)
         {
-            GUI.Box(new Rect(Screen.width / 2f - 150f, 80f, 300f, 55f), "Bird Watching Badge Earned!", panel);
+            GUI.Box(new Rect(Screen.width / 2f - 150f, 80f, 300f, 55f), Badgewood.CampLocalization.Text("Bird Watching Badge Earned!"), panel);
         }
     }
 

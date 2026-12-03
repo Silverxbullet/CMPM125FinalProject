@@ -32,7 +32,9 @@ namespace Badgewood
         public bool LastSucceeded { get; private set; }
         public bool BadgeEarned { get; private set; }
         public int StagesCleared { get; private set; }
-        public string ResultMessage { get; private set; }
+        private string resultMessage;
+        private object[] resultArguments;
+        public string ResultMessage => CampLocalization.Text(resultMessage, resultArguments);
         private bool trimArmed;
         public Course Current => courses[CourseIndex];
         public float DiveGravity => Current.gravity;
@@ -69,6 +71,7 @@ namespace Badgewood
             IsDiving = true;
             ResultVisible = false;
             Attempts++;
+            game.ReportDiveLaunch(CourseIndex);
             trimArmed = false;
             float yaw = courseSpace.eulerAngles.y;
             player.Teleport(courseSpace.TransformPoint(launch), yaw, 28f);
@@ -107,11 +110,12 @@ namespace Badgewood
                 float innerRadius = 0.91f * Current.ringScale;
                 if (!DiveAperture.Fits(cross, ring.position, ring.forward, innerRadius, player.Radius, 0.10f))
                 {
-                    Resolve(false, "Missed ring " + (RingsPassed + 1) + ". Pass through the open center.");
+                    Resolve(false, "Missed ring {0}. Pass through the open center.", RingsPassed + 1);
                     return;
                 }
                 ring.gameObject.SetActive(false);
                 RingsPassed++;
+                game.RingCollected();
             }
             Vector3 local = courseSpace.InverseTransformPoint(feet);
             if (landed)
@@ -125,14 +129,16 @@ namespace Badgewood
                 Resolve(false, "Outside the course. Retry from the launch pad.");
         }
 
-        private void Resolve(bool success, string message)
+        private void Resolve(bool success, string message, params object[] arguments)
         {
             IsDiving = false;
             LastSucceeded = success;
-            ResultMessage = message;
+            resultMessage = message;
+            resultArguments = arguments;
             ResultVisible = true;
             if (success)
             {
+                game.ReportDiveClear(CourseIndex);
                 StagesCleared = Mathf.Max(StagesCleared, CourseIndex + 1);
                 if (CourseIndex == courses.Length - 1) BadgeEarned = true;
             }
@@ -153,7 +159,7 @@ namespace Badgewood
             if (CourseIndex < courses.Length - 1) CourseIndex++;
             else CourseIndex = 0;
             Retry();
-            game.Notify("Stage " + (CourseIndex + 1) + ": " + Current.title + ". Walk onto the yellow pad and press Space.");
+            game.Notify("Stage {0}: {1}. Walk onto the yellow pad and press Space.", CourseIndex + 1, Current.title);
         }
 
         public void ReturnToCamp()

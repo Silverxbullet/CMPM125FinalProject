@@ -38,6 +38,8 @@ namespace Campground
         [SerializeField] private AudioClip grassFootstep;
         [SerializeField, Min(0.1f)] private float footstepInterval = 0.45f;
 
+        public AudioClip FootstepClip => grassFootstep;
+
         private AudioSource footstepSource;
         private float footstepTimer;
 
@@ -54,6 +56,7 @@ namespace Campground
 
         private void OnEnable()
         {
+            if (Badgewood.CampGameFlow.Instance != null) { enabled = false; return; }
             Camera viewCamera = GetComponent<Camera>();
             viewCamera.orthographic = false;
             viewCamera.nearClipPlane = 0.03f;
@@ -66,6 +69,7 @@ namespace Campground
 
         private void Update()
         {
+            if (Badgewood.CampGameFlow.Instance != null) { enabled = false; return; }
             if (!Application.isFocused)
             {
                 EndLook();
@@ -224,7 +228,7 @@ namespace Campground
 
         private void OnGUI()
         {
-            if (!showControls) return;
+            if (Badgewood.CampGameFlow.Instance != null || !showControls) return;
             if (panelStyle == null)
             {
                 panelStyle = new GUIStyle(GUI.skin.box);
@@ -235,12 +239,7 @@ namespace Campground
             if (width < 180f) return;
             GUI.Box(new Rect(12f, 12f, width, 142f), GUIContent.none, panelStyle);
             GUI.Label(new Rect(24f, 20f, width - 24f, 130f),
-                "CAMP TOUR  |  " + currentView + "\n" +
-                "WASD / arrows: fly   |   Q / E: down / up\n" +
-                "Hold right mouse: look   |   Esc: release cursor\n" +
-                "Shift: faster   |   Ctrl: slower   |   Wheel: speed\n" +
-                "1 Entrance  2 Commons  3 Campfire  4 Cliff  5 Overview\n" +
-                "R: reset   |   F1: hide controls   |   " + moveSpeed.ToString("0.0") + " m/s", labelStyle);
+                Badgewood.CampLocalization.Text("CAMP TOUR  |  {0}\nWASD / arrows: fly   |   Q / E: down / up\nHold right mouse: look   |   Esc: release cursor\nShift: faster   |   Ctrl: slower   |   Wheel: speed\n1 Entrance  2 Commons  3 Campfire  4 Cliff  5 Overview\nR: reset   |   F1: hide controls   |   {1} m/s", currentView, moveSpeed.ToString("0.0", Badgewood.CampLocalization.Culture)), labelStyle);
         }
     }
 }
