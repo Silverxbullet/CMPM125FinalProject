@@ -76,7 +76,6 @@ namespace Badgewood
                 foreach(PlayerDig dig in root.GetComponentsInChildren<PlayerDig>(true))template=dig;
                 foreach(PlayerFind find in root.GetComponentsInChildren<PlayerFind>(true))originalFinder=find;
                 items.AddRange(root.GetComponentsInChildren<FindableObject>(true));
-                foreach(Canvas canvas in root.GetComponentsInChildren<Canvas>(true))canvas.gameObject.SetActive(false);
                 foreach(UnityEngine.EventSystems.EventSystem events in root.GetComponentsInChildren<UnityEngine.EventSystems.EventSystem>(true))events.gameObject.SetActive(false);
                 foreach(Light light in root.GetComponentsInChildren<Light>(true))light.enabled=false;
             }
